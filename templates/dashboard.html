@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | Student Attendance System</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='dashboard.css') }}"
+    />
+  </head>
+
+  <body>
+    <div class="site-wrap">
+      <!-- Left Navigation -->
+      <nav class="site-nav">
+        <div class="app-name">🎓 Student Attendance System</div>
+        <ul class="nav-links">
+          <li data-section="courses" class="active">Courses</li>
+          <li data-section="students">Students</li>
+          <li data-section="reports">Reports</li>
+        </ul>
+        <div class="footer-note">
+          © 2024 Student Attendance System • All rights reserved.
+        </div>
+      </nav>
+
+      <!-- Main Content -->
+      <main class="main-area" id="main-area">
+        <!-- COURSES -->
+        <section id="courses" class="section active">
+          <h2 class="section-title">Courses</h2>
+          <div class="courses-grid">
+            {% for course in courses %}
+            <div class="course-card" data-id="{{ course.id }}">
+              <div class="card-header"></div>
+              <div class="card-body">
+                <h4>{{ course.course_name }}</h4>
+              </div>
+              <div class="card-footer">
+                <button class="read-more" data-id="{{ course.id }}">
+                  View Students
+                </button>
+              </div>
+            </div>
+            {% else %}
+            <p>No courses found.</p>
+            {% endfor %}
+          </div>
+        </section>
+
+        <!-- STUDENTS -->
+        <section id="students" class="section">
+          <h2>Students</h2>
+          <p id="student-note">
+            Select a course from the left section to see students.
+          </p>
+          <ul id="studentList" class="student-list"></ul>
+        </section>
+
+        <!-- REPORTS Placeholder -->
+        <section id="reports" class="section">
+          <h2>Reports</h2>
+          <p>
+            Attendance summary for each student will appear here (next feature).
+          </p>
+          <div class="report-list"></div>
+        </section>
+      </main>
+
+      <!-- Right Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <h3 id="studentName">Student Details</h3>
+          <button id="closeSidebar">×</button>
+        </div>
+        <div class="sidebar-content">
+          <div class="stat">
+            <span>Attendance %:</span><strong id="attendancePercent">—</strong>
+          </div>
+          <div class="stat">
+            <span>Days Present:</span><strong id="daysPresent">—</strong>
+          </div>
+          <div class="stat">
+            <span>Days Missed:</span><strong id="daysMissed">—</strong>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+  </body>
+</html>
